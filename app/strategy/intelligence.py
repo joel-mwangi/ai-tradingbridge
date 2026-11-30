@@ -56,6 +56,13 @@ class StrategyIntelligence:
             return False
         if not candidate.symbol or not candidate.contract_type:
             return False
+        allowed_contracts = {
+            "rise_fall": {"CALL", "PUT"},
+            "even_odd": {"DIGITEVEN", "DIGITODD"},
+            "over_under": {"DIGITOVER", "DIGITUNDER"},
+        }
+        if candidate.contract_type not in allowed_contracts[candidate.strategy]:
+            return False
         values = (
             candidate.probability,
             candidate.probability_std,
